@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Latin Dance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --red: #b00000;
+  --dark: #050505;
+  --glow: rgba(255,0,0,0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #300000, #000);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+header h1 {
+  font-size: 28px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 20px var(--glow);
+}
+
+header a {
+  color: #ff4d4d;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+header a:hover {
+  text-shadow: 0 0 10px var(--glow);
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9)),
+    url("images/A9S05981.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 60px;
+  letter-spacing: 4px;
+  text-shadow:
+    0 0 30px var(--glow),
+    0 0 80px rgba(255,0,0,0.4);
+}
+
+/* ===== ABOUT ===== */
+section {
+  padding: 120px 10%;
+}
+
+.about {
+  background: linear-gradient(135deg, #150000, #000);
+  border-radius: 30px;
+  box-shadow: 0 0 60px rgba(255,0,0,0.15);
+}
+
+.about h3 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #ff3b3b;
+}
+
+.about p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #ddd;
+}
+
+/* ===== GALLERY ===== */
+.gallery-wrapper {
+  margin-top: 120px;
+  position: relative;
+}
+
+.gallery-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 40px;
+  color: #ff4d4d;
+  text-shadow: 0 0 20px var(--glow);
+}
+
+.gallery {
+  display: flex;
+  gap: 40px;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 40px;
+  animation: scroll 20s linear infinite;
+}
+
+.gallery img {
+  width: 320px;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow:
+    0 0 30px rgba(255,0,0,0.3),
+    inset 0 0 20px rgba(255,255,255,0.1);
+  transition: transform 0.4s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* circular scroll illusion */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 20px;
+  box-shadow: 0 0 60px var(--glow);
+}
+
+.modal.active {
+  display: flex;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 40px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1> Albina Latin Dance</h1>
+  <a href="https://instagram.com/Drak0n_n" target="_blank">Instagram</a>
+</header>
+
+<section class="hero">
+  <h2>Танець — моя мова</h2>
+</section>
+
+<section class="about">
+  <h3>Про себе</h3>
+  <p>
+    Я Альбіна — танцівниця латинських танців. Для мене рух — це емоція, пристрасть і свобода.
+    У кожному танці я проживаю історію, відчуваю ритм тілом і серцем.
+    Сцена — мій простір, музика — моє дихання, а танець — мій спосіб говорити без слів.
+  </p>
+</section>
+
+<section class="gallery-wrapper">
+  <div class="gallery-title">Галерея</div>
+
+  <div class="gallery">
+    <div class="gallery-track">
+      <img src="images/A9S06273.jpg" alt="">
+      <img src="images/A9S06278.jpg" alt="">
+      <img src="images/A9S06273.jpg" alt="">
+      <img src="images/A9S06278.jpg" alt="">
+      <img src="images/A9S00639.jpg" alt="">
+      <img src="images/A9S00710.jpg" alt="">
+      <img src="images/A9S00639.jpg" alt="">
+      <img src="images/A9S05821.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <img id="modalImg">
+</div>
+
+<footer>
+  © AlbinaLatin Dance
+</footer>
+
+<script>
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+
+document.querySelectorAll('.gallery img').forEach(img => {
+  img.addEventListener('click', () => {
+    modal.classList.add('active');
+    modalImg.src = img.src;
+  });
+});
+
+modal.addEventListener('click', () => {
+  modal.classList.remove('active');
+});
+</script>
+
+</body>
+</html>
